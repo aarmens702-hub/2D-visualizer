@@ -1,6 +1,7 @@
 """Core drift loss implementation for Drifting Models.
 
-Faithfully based on the official demo notebook (lambertae/drifting).
+Faithfully based on the official demo notebook (lambertae/drifting), with
+multi-temperature support from the full paper (Deng et al., 2026).
 
 The drifting field V drives generated samples toward the data distribution via
 attraction to real samples and repulsion from other generated samples.
@@ -83,14 +84,17 @@ def compute_drift(
     attraction_scale: float = 1.0,
     repulsion_scale: float = 1.0,
 ) -> Tuple[torch.Tensor, Dict[str, float]]:
-    """Compute drift field V (single temperature for now).
+    """Compute drift field V, optionally with multiple temperatures.
+
+    When tau_list is provided, computes V for each temperature, normalizes each
+    by its RMS, and sums them. This is the multi-temperature approach from the
+    full paper. When tau_list is None, uses the single-temperature `temp`.
 
     Args:
         gen: Generated samples [G, D].
         pos: Data (positive) samples [P, D].
-        temp: Temperature for the kernel.
-        tau_list: Currently used only to override `temp` if a single value is
-            given. Multi-temperature support is TODO.
+        temp: Temperature for single-temperature mode.
+        tau_list: Optional tuple of temperatures for multi-temperature mode.
         attraction_scale: Scale for attraction (1.0 for anti-symmetry).
         repulsion_scale: Scale for repulsion (1.0 for anti-symmetry).
 
@@ -98,12 +102,27 @@ def compute_drift(
         Tuple of (V, info_dict) where V is the drift field [G, D].
     """
     info: Dict[str, float] = {}
-    t = tau_list[0] if tau_list else temp
-    V = compute_drift_field(gen, pos, temp=t,
-                            attraction_scale=attraction_scale,
-                            repulsion_scale=repulsion_scale)
-    info["drift_rms"] = (V ** 2).mean().sqrt().item()
-    return V, info
+
+    if tau_list is None or len(tau_list) == 1:
+        t = tau_list[0] if tau_list else temp
+        V = compute_drift_field(gen, pos, temp=t,
+                                attraction_scale=attraction_scale,
+                                repulsion_scale=repulsion_scale)
+        info["drift_rms"] = (V ** 2).mean().sqrt().item()
+        return V, info
+
+    # Multi-temperature: sum RMS-normalized contributions
+    V_total = torch.zeros_like(gen)
+    for tau in tau_list:
+        V_tau = compute_drift_field(gen, pos, temp=tau,
+                                    attraction_scale=attraction_scale,
+                                    repulsion_scale=repulsion_scale)
+        rms = (V_tau ** 2).mean().clamp(min=1e-8).sqrt()
+        V_total = V_total + V_tau / rms
+        info[f"drift_rms_tau{tau}"] = rms.item()
+
+    info["drift_rms"] = (V_total ** 2).mean().sqrt().item()
+    return V_total, info
 
 
 def drifting_loss(
@@ -122,9 +141,8 @@ def drifting_loss(
     Args:
         gen: Generated samples [G, D] (requires_grad=True from the generator).
         pos: Data (positive) samples [G, D].
-        temp: Temperature for the kernel.
-        tau_list: Optional single-element override for temp. (Multi-temperature
-            sweep is TODO.)
+        temp: Temperature for single-temperature mode.
+        tau_list: Optional tuple of temperatures for multi-temperature mode.
         attraction_scale: Scale for attraction (1.0 for anti-symmetry).
         repulsion_scale: Scale for repulsion (1.0 for anti-symmetry).
 
