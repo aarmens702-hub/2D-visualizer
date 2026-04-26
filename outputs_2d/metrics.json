@@ -1,0 +1,158 @@
+{
+  "gaussian_mixture": {
+    "mmd2_trained": 0.0060672760009765625,
+    "mmd2_untrained": 1.741109848022461,
+    "mmd2_real_vs_real": 0.00025272369384765625,
+    "bandwidths": [
+      0.2842281758785248,
+      0.5684563517570496,
+      1.1369127035140991,
+      2.2738254070281982,
+      4.5476508140563965
+    ],
+    "n_eval": 5000,
+    "config": {
+      "dist_name": "gaussian_mixture",
+      "steps": 3000,
+      "n_gen": 2048,
+      "n_pos": 2048,
+      "temp": 0.1,
+      "tau_list": null,
+      "noise_dim": 32,
+      "hidden_dim": 256,
+      "n_layers": 3,
+      "lr": 0.001,
+      "seed": 42
+    }
+  },
+  "two_moons": {
+    "mmd2_trained": 0.004075527191162109,
+    "mmd2_untrained": 1.6718688011169434,
+    "mmd2_real_vs_real": -0.0002422332763671875,
+    "bandwidths": [
+      0.1535918116569519,
+      0.3071836233139038,
+      0.6143672466278076,
+      1.2287344932556152,
+      2.4574689865112305
+    ],
+    "n_eval": 5000,
+    "config": {
+      "dist_name": "two_moons",
+      "steps": 3000,
+      "n_gen": 2048,
+      "n_pos": 2048,
+      "temp": 0.1,
+      "tau_list": null,
+      "noise_dim": 32,
+      "hidden_dim": 256,
+      "n_layers": 3,
+      "lr": 0.001,
+      "seed": 42
+    }
+  },
+  "concentric_rings": {
+    "mmd2_trained": 0.016650676727294922,
+    "mmd2_untrained": 1.6170592308044434,
+    "mmd2_real_vs_real": 0.00011205673217773438,
+    "bandwidths": [
+      0.19382299482822418,
+      0.38764598965644836,
+      0.7752919793128967,
+      1.5505839586257935,
+      3.101167917251587
+    ],
+    "n_eval": 5000,
+    "config": {
+      "dist_name": "concentric_rings",
+      "steps": 3000,
+      "n_gen": 2048,
+      "n_pos": 2048,
+      "temp": 0.1,
+      "tau_list": null,
+      "noise_dim": 32,
+      "hidden_dim": 256,
+      "n_layers": 3,
+      "lr": 0.001,
+      "seed": 42
+    }
+  },
+  "swiss_roll": {
+    "mmd2_trained": 0.004609584808349609,
+    "mmd2_untrained": 1.4164810180664062,
+    "mmd2_real_vs_real": 0.0006432533264160156,
+    "bandwidths": [
+      0.18418331444263458,
+      0.36836662888526917,
+      0.7367332577705383,
+      1.4734665155410767,
+      2.9469330310821533
+    ],
+    "n_eval": 5000,
+    "config": {
+      "dist_name": "swiss_roll",
+      "steps": 3000,
+      "n_gen": 2048,
+      "n_pos": 2048,
+      "temp": 0.1,
+      "tau_list": null,
+      "noise_dim": 32,
+      "hidden_dim": 256,
+      "n_layers": 3,
+      "lr": 0.001,
+      "seed": 42
+    }
+  },
+  "checkerboard": {
+    "mmd2_trained": 0.003880023956298828,
+    "mmd2_untrained": 1.5359807014465332,
+    "mmd2_real_vs_real": 0.00010347366333007812,
+    "bandwidths": [
+      0.25066232681274414,
+      0.5013246536254883,
+      1.0026493072509766,
+      2.005298614501953,
+      4.010597229003906
+    ],
+    "n_eval": 5000,
+    "config": {
+      "dist_name": "checkerboard",
+      "steps": 3000,
+      "n_gen": 2048,
+      "n_pos": 2048,
+      "temp": 0.1,
+      "tau_list": null,
+      "noise_dim": 32,
+      "hidden_dim": 256,
+      "n_layers": 3,
+      "lr": 0.001,
+      "seed": 42
+    }
+  },
+  "bimodal": {
+    "mmd2_trained": 0.004642963409423828,
+    "mmd2_untrained": 2.3195385932922363,
+    "mmd2_real_vs_real": -0.0002918243408203125,
+    "bandwidths": [
+      0.17065273225307465,
+      0.3413054645061493,
+      0.6826109290122986,
+      1.3652218580245972,
+      2.7304437160491943
+    ],
+    "n_eval": 5000,
+    "config": {
+      "dist_name": "bimodal",
+      "steps": 3000,
+      "n_gen": 2048,
+      "n_pos": 2048,
+      "temp": 0.1,
+      "tau_list": null,
+      "noise_dim": 32,
+      "hidden_dim": 256,
+      "n_layers": 3,
+      "lr": 0.001,
+      "seed": 42
+    }
+  }
+}
